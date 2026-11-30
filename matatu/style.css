@@ -1,29 +1,40 @@
 :root {
-  --navy: #0f172a;
-  --indigo: #4f46e5;
-  --cyan: #06b6d4;
-  --bg: #f8fafc;
+  /* Light mode: "Clean Daylight" (option C) */
+  --bg: #f2f6f5;
   --card: #ffffff;
-  --text: #1e293b;
+  --text: #0f172a;
   --muted: #475569;
   --heading: #0f172a;
   --inner: #ffffff;
-  --border: #e2e8f0;
-  --link: #4338ca;
+  --border: #c9d6d3;
+  --link: #0f766e;
   --ok: #166534;
+  --accent: #0f766e;        /* buttons, route badges, chips */
+  --accent-text: #ffffff;   /* text on --accent */
+  --header-bg: #ffffff;
+  --warn-bg: #fff1e6;       /* rider report notice */
+  --warn-text: #9a3412;
+  --shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1120;
-    --card: #1e293b;
-    --text: #f1f5f9;
-    --muted: #cbd5e1;
+    /* Dark mode: "Night Ride" (option A) */
+    --bg: #0b1020;
+    --card: #121a2e;
+    --text: #e6edf7;
+    --muted: #9fb0c8;
     --heading: #ffffff;
-    --inner: #0f172a;
-    --border: #475569;
-    --link: #a5b4fc;
-    --ok: #86efac;
+    --inner: #0e1528;
+    --border: #2a3a5c;
+    --link: #22d3ee;
+    --ok: #a3e635;
+    --accent: #22d3ee;
+    --accent-text: #0b1020;
+    --header-bg: #0b1020;
+    --warn-bg: #2a2110;
+    --warn-text: #fcd34d;
+    --shadow: none;
   }
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,23 +45,24 @@ body {
   line-height: 1.6;
 }
 header {
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
-  color: #fff;
+  background: var(--header-bg);
+  color: var(--heading);
   text-align: center;
-  padding: 1.75rem 1rem 4rem;
+  padding: 1.75rem 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
 }
 header .brand {
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #67e8f9;
+  color: var(--accent);
   margin-bottom: 0.35rem;
 }
 header h1 { font-size: clamp(1.5rem, 6vw, 2.2rem); line-height: 1.2; }
-header h1 a { color: #fff; text-decoration: none; }
+header h1 a { color: var(--heading); text-decoration: none; }
 main {
   max-width: 52rem;
-  margin: -2.5rem auto 0;
+  margin: 1rem auto 0;
   padding: 0 1rem 2rem;
 }
 footer {
@@ -64,7 +76,7 @@ footer {
 .footer-links a { display: inline-block; padding: 0.7rem 0.25rem; font-weight: 600; }
 .verified { display: block; margin-top: 0.25rem; font-size: 0.9rem; font-weight: 700; color: var(--ok); }
 .boarding-note { display: block; margin-top: 0.25rem; font-size: 0.9rem; overflow-wrap: anywhere; }
-.rider-notice { display: block; margin-top: 0.25rem; padding: 0.2rem 0.4rem; font-size: 0.9rem; overflow-wrap: anywhere; border-left: 3px solid #d97706; background: rgba(217, 119, 6, 0.1); border-radius: 3px; }
+.rider-notice { display: block; margin-top: 0.4rem; padding: 0.5rem 0.75rem; font-size: 0.9rem; overflow-wrap: anywhere; color: var(--warn-text); background: var(--warn-bg); border-radius: 0.75rem; }
 .data-note { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--muted); }
 .terms h3 { margin: 1.25rem 0 0.35rem; font-size: 1.1rem; color: var(--heading); }
 .terms p,
@@ -77,7 +89,8 @@ section {
   border-radius: 1rem;
   padding: 1.25rem 1rem;
   margin-bottom: 1rem;
-  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
 }
 h2 { font-size: 1.3rem; color: var(--heading); margin-bottom: 0.5rem; }
 a { color: var(--link); }
@@ -95,17 +108,17 @@ a { color: var(--link); }
   color: var(--text);
   background: var(--inner);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 999px;
 }
 .search-form button {
   min-height: 3rem;
   padding: 0 1rem;
   font: inherit;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
+  color: var(--accent-text);
+  background: var(--accent);
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   cursor: pointer;
 }
 .search-form input:disabled,
@@ -116,10 +129,10 @@ a { color: var(--link); }
   padding: 0 1.5rem;
   font: inherit;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
+  color: var(--accent-text);
+  background: var(--accent);
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   cursor: pointer;
 }
 .near-btn,
@@ -130,17 +143,19 @@ a { color: var(--link); }
   padding: 0 1.5rem;
   font: inherit;
   font-weight: 700;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
+  color: var(--accent-text);
+  background: var(--accent);
   border: 0;
-  border-radius: 0.75rem;
+  border-radius: 999px;
   cursor: pointer;
 }
 .near-btn:disabled { opacity: 0.6; cursor: wait; }
 
 /* Report a mistake */
-.card-wrap { margin: 0.5rem 0; }
-.card-wrap .card { margin: 0; }
+/* The frame is drawn on .card-wrap, so the card's link and "Tell us" sit inside one card (a link can't hold another link) */
+.card-wrap { margin: 0.5rem 0; background: var(--inner); border: 1px solid var(--border); border-radius: 1rem; overflow: hidden; }
+.card-wrap .card { margin: 0; border: 0; border-radius: 0; background: transparent; }
+.card-wrap .report-link { display: flex; padding: 0 0.75rem; border-top: 1px solid var(--border); }
 .group-line { display: block; margin: 0.5rem 0 0; font-size: 0.85rem; font-weight: 600; color: var(--muted); }
 .report-link { display: inline-flex; align-items: center; min-height: 3rem; font-size: 0.9rem; font-weight: 600; }
 .report-summary { margin: 0.5rem 0; overflow-wrap: anywhere; }
@@ -154,10 +169,10 @@ a { color: var(--link); }
   color: var(--text);
   background: var(--inner);
   border: 2px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: 999px;
   cursor: pointer;
 }
-.reason-btn[aria-pressed="true"] { color: #fff; background: linear-gradient(135deg, var(--navy), var(--indigo)); border-color: transparent; }
+.reason-btn[aria-pressed="true"] { color: var(--accent-text); background: var(--accent); border-color: transparent; }
 .report-here { display: block; margin-top: 0.75rem; }
 .report-here:disabled,
 .report-send:disabled { opacity: 0.6; cursor: not-allowed; }
@@ -276,8 +291,8 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
   padding: 0 0.75rem;
   font-weight: 700;
   text-decoration: none;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
+  color: var(--accent-text);
+  background: var(--accent);
   border: 1px solid var(--border);
   border-radius: 999px;
 }
@@ -292,7 +307,7 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
   min-height: 2.25rem;
   padding: 0 0.5rem;
   font-size: 0.85rem;
-  color: #fff;
+  color: var(--accent-text);
 }
 
 /* Selected stage panel and stage list */
@@ -307,9 +322,9 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
 .route-number {
   display: inline-block;
   padding: 0 1rem;
-  color: #fff;
-  background: linear-gradient(135deg, var(--navy), var(--indigo));
-  border-radius: 0.75rem;
+  color: var(--accent-text);
+  background: var(--accent);
+  border-radius: 1rem;
   font-size: 2rem;
   font-weight: 800;
   max-width: 100%;
@@ -318,7 +333,7 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
 }
 
 @media (min-width: 40rem) {
-  header { padding: 2.5rem 1.5rem 4.5rem; }
+  header { padding: 2.5rem 1.5rem 2rem; }
   main { padding: 0 1.5rem 3rem; }
   section { padding: 1.75rem; }
   .map { height: 480px; }

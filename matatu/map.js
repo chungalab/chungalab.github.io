@@ -49,7 +49,8 @@ function popupFor(stage) {
 // onSelect(stage) runs when a pin is tapped.
 export function showStages(el, stages, onSelect) {
   const map = L.map(el).setView(CBD_CENTRE, 15);
-  L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(map);
+  // crossOrigin: tiles come back readable, so the offline cache counts their real size (~20 KB, not ~7 MB each)
+  L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION, crossOrigin: true }).addTo(map);
 
   const points = [];
   map.stageMarkers = new Map(); // stage -> its marker, so focusStage() can find it

@@ -2,7 +2,7 @@
 // so it works at the Live Server root now and under /matatu/ when published.
 //
 // To ship an update, change VERSION. The new worker saves fresh copies and deletes the old caches.
-const VERSION = "matatu-v15";
+const VERSION = "matatu-v16";
 const SHELL = VERSION + "-shell";
 const TILES = VERSION + "-tiles";
 const MAX_TILES = 150; // map tiles are saved only as they are viewed; the oldest are dropped past this
@@ -75,9 +75,14 @@ async function tile(request) {
   if (saved) return saved;
   try {
     const res = await fetch(request);
-    if (res.ok || res.type === "opaque") {
-      await cache.put(request, res.clone());
-      await trimTiles(cache);
+    // Only readable tiles are saved: Chrome counts a hidden ("opaque") one as ~7 MB, which fills storage fast.
+    if (res.ok) {
+      try {
+        await cache.put(request, res.clone());
+        await trimTiles(cache);
+      } catch (err) {
+        // Storage full: skip saving, but still show the tile that just downloaded.
+      }
     }
     return res;
   } catch (err) {
