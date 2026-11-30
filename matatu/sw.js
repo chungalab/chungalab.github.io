@@ -2,7 +2,7 @@
 // so it works at the Live Server root now and under /matatu/ when published.
 //
 // To ship an update, change VERSION. The new worker saves fresh copies and deletes the old caches.
-const VERSION = "matatu-v14";
+const VERSION = "matatu-v15";
 const SHELL = VERSION + "-shell";
 const TILES = VERSION + "-tiles";
 const MAX_TILES = 150; // map tiles are saved only as they are viewed; the oldest are dropped past this
@@ -18,9 +18,11 @@ const SHELL_FILES = [
   "routenames.js",
   "corrections.js",
   "report.js",
+  "reports.js",
   "manifest.webmanifest",
   "aliases.json",
   "corrections.json",
+  "reports.json",
   "stage-labels.json",
   "data/stages.json",
   "data/routes.json",
@@ -36,7 +38,7 @@ const SHELL_FILES = [
 ];
 
 // Data that can change: show the saved copy now, refresh it in the background for next time.
-const DATA_FILES = ["data/stages.json", "data/routes.json", "aliases.json", "stage-labels.json", "corrections.json"];
+const DATA_FILES = ["data/stages.json", "data/routes.json", "aliases.json", "stage-labels.json", "corrections.json", "reports.json"];
 
 // A blank 1x1 PNG, shown instead of a tile that is neither saved nor reachable (keeps the console quiet).
 const BLANK_TILE =

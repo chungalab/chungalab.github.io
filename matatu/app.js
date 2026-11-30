@@ -4,6 +4,7 @@ import { showStages as rawShowStages, routeChips, focusStage, showUser } from ".
 import { getPosition, nearestStages, isFar, friendlyMessage, isNearMe } from "./geo.js";
 import { displayRoute, initRouteNames } from "./routenames.js";
 import { parseCorrections, isHidden, visibleData, verifiedLabel, verifiedFirst, groupMates, boardingNote } from "./corrections.js";
+import { parseReports, routeNotices } from "./reports.js";
 import { REASONS, reportHref, buildReport, sendReport } from "./report.js";
 import {
   buildIndex,
@@ -82,6 +83,7 @@ const screen = document.getElementById("screen");
 let stages = [];
 let index = null;
 let corrections = parseCorrections(null); // replaced by start(); empty means no badges and nothing hidden
+let notices = new Map(); // route -> approved rider reports from reports.json, replaced by start()
 
 // Results order: verified routes first. (search.js already ordered them by stops; that order is kept within each group.)
 const plansFor = (place) => verifiedFirst(plansForPlace(index, place), corrections);
@@ -105,6 +107,8 @@ const boardingLine = (route) => {
   line.append(el("strong", "", "Boarding note: "), text);
   return [line];
 };
+// The "⚠️ Rider report (26 Nov): ..." lines from reports.json, newest first: empty for routes without one. Text only.
+const noticeLines = (route) => routeNotices(notices, route).map((text) => el("small", "rider-notice", "⚠️ " + text));
 let longNames = new Map(); // original route value -> full long_name, for the report screen
 let map = null;
 let wantNearest = false; // set when "near me" is typed: Home runs "Nearest stage" as soon as it is drawn
@@ -339,6 +343,7 @@ function routeCard(plan, place) {
   body.append(
     el("strong", "", plan.board ? "Board at: " + label(plan.board) : "No CBD stage in our data"),
     ...boardingLine(plan.route),
+    ...noticeLines(plan.route),
     el("span", "muted", plan.longName),
     el(
       "span",
@@ -413,6 +418,7 @@ function renderPlan(plan, place) {
   head.append(
     el("p", "lead", plan.board ? "Board at: " + label(plan.board) : "This route does not pass a CBD stage."),
     ...boardingLine(plan.route),
+    ...noticeLines(plan.route),
     el("p", "muted", plan.longName),
     el("p", "muted", stopsText(plan.stopsToGo) + (plan.stopsToGo ? " to " + place.name : " at " + place.name)),
   );
@@ -475,6 +481,7 @@ function renderRouteOnly(route) {
     el("p", "muted", "Board at:"),
     list,
     ...boardingLine(route),
+    ...noticeLines(route),
     ...badge(route),
     el("small", "data-note", dataNote(route)),
     link(reportHref({ route, stage: served.length === 1 ? label(first) : "" }), "Stage or route wrong? Tell us", "report-link"),
@@ -814,15 +821,18 @@ async function start() {
   renderLoading();
   try {
     const perfLoad = performance.now();
-    const [stageData, allRoutes, aliases, labels, correctionData] = await Promise.all([
+    const [stageData, allRoutes, aliases, labels, correctionData, reportData] = await Promise.all([
       loadJson("data/stages.json", true),
       loadJson("data/routes.json", true),
       loadJson("aliases.json", false),
       loadJson("stage-labels.json", false),
       loadJson("corrections.json", false), // missing or broken: no corrections, the app carries on
+      loadJson("reports.json", false), // approved rider reports from the bot; missing or broken: no notices
     ]);
-    perfLog("fetch: all 5 data files ready in " + since(perfLoad) + " (they load in parallel)");
+    perfLog("fetch: all 6 data files ready in " + since(perfLoad) + " (they load in parallel)");
     corrections = parseCorrections(correctionData);
+    notices = parseReports(reportData);
+    for (const route of corrections.hidden) notices.delete(route); // a hidden route shows nothing
     // Hidden routes are removed here, once, in memory. Every screen then works from the visible data only.
     const visible = visibleData(allRoutes, stageData, corrections);
     const routes = visible.routes;
