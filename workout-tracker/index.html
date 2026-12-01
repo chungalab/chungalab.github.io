@@ -764,7 +764,8 @@ const MODE_LABELS = { weight: 'kg × reps', reps: 'reps only (bodyweight)', time
 function inferMode(name) {
   const n = (name || '').toLowerCase();
   if (/plank|hold|dead hang|wall sit/.test(n)) return 'time';
-  if (/leg raise|dead bug|ab wheel|push-up|pushup|sit-up|crunch(?!.*cable)/.test(n)) return 'reps';
+  if (/leg raise|dead bug|bird dog|ab wheel|push-up|pushup|sit-up|crunch(?!.*cable)|burpee|box jump|squat jump|jump squat|bound|pull-up|pullup|chin-up|chinup|inverted row|\bdips?\b|band walk/.test(n) && !/lat pulldown|weighted|landmine/.test(n)) return 'reps';
+  if (/jump rope|skipping|high knees|jumping jack|mountain climber|bear crawl|carry|treadmill|bike|cycling|rower|rowing machine|\bwalk|\brun\b|jog|sprint|elliptical/.test(n) && !/lunge/.test(n)) return 'time';
   return 'weight';
 }
 function modeFor(ex) { return (ex && ex.mode) || inferMode(ex && ex.name); }
@@ -1242,16 +1243,23 @@ document.getElementById('exercises').addEventListener('click', (e) => {
   }
   if (t.dataset.swapEx !== undefined) {
     const ex = list[+t.dataset.swapEx];
+    // Each variant remembers how it's logged, so swapping never falls back
+    // to kg x reps for a timed or bodyweight move.
+    ex.variantModes = ex.variantModes || {};
+    if (ex.mode) ex.variantModes[ex.name] = ex.mode;
     ex.variantIndex = (ex.variantIndex + 1) % ex.allVariants.length;
     ex.name = ex.allVariants[ex.variantIndex];
     ex.lastRotated = todayStr();
-    delete ex.mode; // new variant: let its name decide how it's logged
+    if (ex.variantModes[ex.name]) ex.mode = ex.variantModes[ex.name];
+    else delete ex.mode; // unknown variant: let its name decide how it's logged
     persist(); renderExercises();
   }
   if (t.dataset.modeEx !== undefined) {
     const ex = list[+t.dataset.modeEx];
     const order = ['weight', 'reps', 'time'];
     ex.mode = order[(order.indexOf(modeFor(ex)) + 1) % order.length];
+    ex.variantModes = ex.variantModes || {};
+    ex.variantModes[ex.name] = ex.mode; // remember the choice for this variant
     persist(); renderExercises();
   }
   if (t.dataset.done !== undefined) {
@@ -3294,6 +3302,47 @@ function addDecemberTargets() {
   save(FLAG, true);
 }
 addDecemberTargets();
+
+/* ---------- 1 Dec 2026, user-requested: swap lists on the Conditioning tabs ---------- */
+// Every Conditioning exercise gets two same-purpose alternates (🔄), each with
+// its logging type fixed so a swap never shows kg x reps for a timed move.
+// A stays the leg-heavy tab, B the leg-light one. Runs once.
+function addConditioningSwaps() {
+  const FLAG = 'workout_tracker_conditioning_swaps_v1';
+  if (load(FLAG)) return;
+  const SWAPS = {
+    'Jump Rope': [['High Knees', 'time'], ['Jumping Jacks', 'time']],
+    'Kettlebell / Dumbbell Swing': [['Dumbbell Snatch', 'weight'], ['Med-ball Slam', 'weight']],
+    'Mountain Climbers': [['Bear Crawl', 'time'], ['Plank Jacks', 'time']],
+    'Push-ups': [['Decline Push-ups', 'reps'], ['Dips', 'reps']],
+    "Farmer's Carry": [['Suitcase Carry (one hand)', 'time'], ['Overhead Carry', 'time']],
+    'Dead Bug': [['Bird Dog', 'reps'], ['Hollow Hold', 'time']],
+    'Incline Treadmill Walk': [['Stationary Bike', 'time'], ['Rowing Machine', 'time']],
+    'Box Jump': [['Squat Jumps', 'reps'], ['Lateral Bounds', 'reps']],
+    'Burpees': [['Burpee Pull-ups', 'reps'], ['Sprawls', 'reps']],
+    'Pull-ups (bodyweight)': [['Chin-ups', 'reps'], ['Inverted Rows', 'reps']],
+    'Plank': [['Side Plank', 'time'], ['Plank Shoulder Taps', 'time']],
+    'Wall Sit (10kg)': [['Goblet Squat Hold', 'time'], ['Split-Squat Hold', 'time']],
+    'Half-Kneeling Overhead Plate Press': [['Half-Kneeling Landmine Press', 'weight'], ['Plate Overhead Hold', 'time']],
+    'Treadmill': [['Stationary Bike', 'time'], ['Rowing Machine', 'time']],
+  };
+  let changed = false;
+  data.order.filter(d => /conditioning/i.test(d)).forEach(day => {
+    (data.days[day] || []).forEach(ex => {
+      const alts = SWAPS[ex.name];
+      if (!alts || (ex.allVariants || []).length > 1) return;
+      ex.allVariants = [ex.name].concat(alts.map(a => a[0]));
+      ex.variantIndex = 0;
+      ex.anchor = false;
+      ex.variantModes = { [ex.name]: modeFor(ex) };
+      alts.forEach(([n, m]) => { ex.variantModes[n] = m; });
+      changed = true;
+    });
+  });
+  if (changed) persist();
+  save(FLAG, true);
+}
+addConditioningSwaps();
 // Remember which stretches were ticked today, by name.
 function logStretchNames(day) {
   const st = getStretchesForDay(day), c = getChecksForDay(day), names = [];
