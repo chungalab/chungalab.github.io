@@ -1,18 +1,1 @@
-[
-  {
-    "id": 23,
-    "route": null,
-    "route_display": null,
-    "route_name": null,
-    "stage": null,
-    "destination": null,
-    "problem": null,
-    "details": null,
-    "lat": null,
-    "lon": null,
-    "text": "📝 New report:\nTEST undo please ignore",
-    "status": "approved",
-    "approved_by": "Jush",
-    "approved_at": "2026-12-01T07:55:28.084Z"
-  }
-]
+[]
