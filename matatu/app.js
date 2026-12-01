@@ -605,6 +605,10 @@ function renderReport(params) {
       form.replaceChildren(el("p", "lead", "Asante sana! Your report helps every commuter on this route."), link("#/", "← Back to home", "back"));
       return;
     }
+    if (result.limited) {
+      status.textContent = "Thank you! You've sent several reports in the last hour. Please try again a little later.";
+      return; // Send stays disabled: trying again now would be blocked too
+    }
     send.disabled = false; // choices stay as they are
     status.textContent = result.offline
       ? "You seem to be offline. Your choices are kept. Please try again when you have a connection."
