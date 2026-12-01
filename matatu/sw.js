@@ -59,7 +59,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((names) => Promise.all(names.filter((n) => !n.startsWith(VERSION + "-")).map((n) => caches.delete(n))))
+            .then((names) => Promise.all(names.filter((n) => n.startsWith("matatu-") && !n.startsWith(VERSION + "-")).map((n) => caches.delete(n))))
       .then(() => self.clients.claim()),
   );
 });
