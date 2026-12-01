@@ -45,6 +45,7 @@ export async function sendReport(report, fetchFn = fetch) {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(report),
     });
+    if (res.status === 429) return { ok: false, offline: false, limited: true };
     return res.ok ? { ok: true } : { ok: false, offline: false };
   } catch (err) {
     return { ok: false, offline: true };
