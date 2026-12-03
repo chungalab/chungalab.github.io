@@ -256,6 +256,11 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
 .card-body { display: block; min-width: 0; overflow-wrap: anywhere; }
 .card-body > * { display: block; }
 .card-body .muted { font-size: 0.9rem; }
+/* Phones: pill sits on top, text gets the full card width (long route names no longer wrap to 3 lines) */
+@media (max-width: 30rem) {
+  .card { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+  .card .route-number { max-width: 100%; font-size: 1.1rem; }
+}
 
 .lead { font-size: 1.15rem; font-weight: 700; color: var(--heading); margin-top: 0.5rem; overflow-wrap: anywhere; }
 .stop-order { margin-top: 0.5rem; padding-left: 1.75rem; }
