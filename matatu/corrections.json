@@ -68,5 +68,20 @@
     "note": "Internal: exact boarding spot reported locally; not shown to riders.",
     "source": "Owner local knowledge",
     "date": "2026-11-18"
+  },
+    {
+    "route": "23KS",
+    "action": "verify",
+    "note": "Confirmed by beta tester Jacob, Dec 2026. Boards at Gill House.",
+    "source": "Beta tester",
+    "date": "2026-12-03"
+  },
+  {
+    "route": "23KS",
+    "action": "boarding_note",
+    "rider_note": "Saccos on this route: ROG and OMA.",
+    "note": "Reported by beta tester Jacob.",
+    "source": "Beta tester",
+    "date": "2026-12-03"
   }
 ]
