@@ -479,7 +479,7 @@ function renderRouteOnly(route,place) {
   const first = served[0];
   head.append(
         // One stage: a single "Board at: OTC" line, as on the other route pages. Several: the label, then the list.
-    ...(served.length === 1 ? [el("p", "lead", "Board at: " + label(first))] : [el("p", "muted", "Board at:"), liSst]),
+    ...(served.length === 1 ? [el("p", "lead", "Board at: " + label(first))] : [el("p", "muted", "Board at:"), list]),
     ...(place ? [el("p", "muted", "This loop doesn’t stop at " + place.name + ". Its stops are listed below.")] : []),
     ...boardingLine(route),
     ...noticeLines(route),
