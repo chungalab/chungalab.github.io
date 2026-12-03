@@ -462,10 +462,10 @@ function renderPlan(plan, place) {
 }
 
 // A route with no destination (tapped from a map pin): just the stages it boards at.
-function renderRouteOnly(route) {
+function renderRouteOnly(route,place) {
   const served = stages.filter((s) => s.routes.includes(route));
 
-  const back = link("#/", "← All stages", "back");
+   const back = place ? link(resultsHref(place.name), "← Back to results", "back") : link("#/", "← All stages", "back");
   const head = section(back, el("h2", "", "Route"), el("span", "route-number", displayRoute(route)));
 
   if (!served.length) {
@@ -478,8 +478,9 @@ function renderRouteOnly(route) {
   for (const s of served) list.append(el("li", "", label(s)));
   const first = served[0];
   head.append(
-    el("p", "muted", "Board at:"),
-    list,
+        // One stage: a single "Board at: OTC" line, as on the other route pages. Several: the label, then the list.
+    ...(served.length === 1 ? [el("p", "lead", "Board at: " + label(first))] : [el("p", "muted", "Board at:"), liSst]),
+    ...(place ? [el("p", "muted", "This loop doesn’t stop at " + place.name + ". Its stops are listed below.")] : []),
     ...boardingLine(route),
     ...noticeLines(route),
     ...badge(route),
@@ -488,7 +489,24 @@ function renderRouteOnly(route) {
   );
 
   const mapBox = el("div", "map");
-  screen.replaceChildren(head, section(el("h2", "", "Where to board"), mapBox));
+    const sections = [head, section(el("h2", "", "Where to board"), mapBox)];
+
+  // The stops in order, from the CBD stage to the end of the route (the trip that starts where you board).
+  const r = index.routes.find((x) => x.short_name === route);
+  const names = new Set(served.map((s) => label(s).toLowerCase()));
+  const trip = r && r.directions.find((d) => d.stops.length && names.has(String(d.stops[0]).toLowerCase()));
+  if (trip) {
+    const ol = el("ol", "stop-order");
+    trip.stops.forEach((name, i) => {
+      const last = i === trip.stops.length - 1;
+      const li = el("li", last ? "dest" : "", name);
+      if (last) li.append(el("span", "tag", " ← end of route"));
+      ol.append(li);
+    });
+    sections.push(section(el("h2", "", "Stops from " + trip.stops[0]), ol));
+  }
+
+  screen.replaceChildren(...sections);
   map = showStages(mapBox, served);
 }
 
@@ -502,7 +520,7 @@ function renderRoute(name, placeKey) {
   const place = placeKey && index.places.get(placeKey);
   const plan = place && plansForPlace(index, place).find((p) => p.route === name);
   if (plan) renderPlan(plan, place);
-  else renderRouteOnly(name);
+  else renderRouteOnly(name,place);
 }
 
 // "Report a mistake": the route, stage and destination come from the address and are shown as text. The person
