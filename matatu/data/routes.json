@@ -4064,7 +4064,7 @@
  },
  {
   "short_name": "14B",
-  "long_name": "Bus Station-Nairobi West-TMall",
+  "long_name": "Bus Station-Nairobi West-T-Mall",
   "starts_from": [
    "Bus Station"
   ],
@@ -4073,7 +4073,7 @@
     "direction_id": 0,
     "headsign": "Bus Station",
     "stops": [
-     "Tmall",
+     "T-Mall",
      "Shell",
      "Madaraka Flyover",
      "Nyayo Stadium",
@@ -4084,7 +4084,7 @@
    },
    {
     "direction_id": 1,
-    "headsign": "TMall",
+    "headsign": "T-Mall",
     "stops": [
      "Bus Station",
      "Nyayo Stadium",
