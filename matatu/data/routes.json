@@ -5439,7 +5439,7 @@
  },
  {
   "short_name": "237",
-  "long_name": "Munyu Road-Pangani-Roysabu-Githurai-KU-Ruiru-Juja-Thika",
+  "long_name": "Munyu Road-Pangani-Roysambu-Githurai-KU-Ruiru-Juja-Thika",
   "starts_from": [
    "Town Terminal"
   ],
@@ -8764,7 +8764,7 @@
  },
  {
   "short_name": "45G",
-  "long_name": "Munyu Road-Pangani-Roysabu-Githurai",
+  "long_name": "Munyu Road-Pangani-Roysambu-Githurai",
   "starts_from": [
    "Tusker/Ronald Ngala"
   ],
@@ -8816,7 +8816,7 @@
  },
  {
   "short_name": "45K",
-  "long_name": "Odeon-Pangani-Roysabu-Githurai-KU",
+  "long_name": "Odeon-Pangani-Roysambu-Githurai-KU",
   "starts_from": [
    "Odeon"
   ],
