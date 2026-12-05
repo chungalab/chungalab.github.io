@@ -343,3 +343,18 @@ details.place .place-name { font-weight: 700; color: var(--heading); overflow-wr
   section { padding: 1.75rem; }
   .map { height: 480px; }
 }
+
+/* "Add to home screen" tip under the header */
+.install-tip {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem;
+  box-sizing: border-box; width: min(48rem, calc(100% - 2rem)); margin: 0.75rem auto 0; padding: 0.85rem 1rem;
+  background: var(--card); color: var(--text);
+  border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px;
+}
+.install-tip[hidden] { display: none; }
+.install-tip p { flex: 1 1 16rem; margin: 0; font-size: 0.95rem; }
+.install-tip .install-btn { margin-top: 0; min-height: 2.75rem; }
+.tip-close {
+  min-height: 2.75rem; padding: 0 1rem; font: inherit; color: var(--muted);
+  background: transparent; border: 1px solid var(--border); border-radius: 999px; cursor: pointer;
+}

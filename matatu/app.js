@@ -815,27 +815,64 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
-// "Install app" button: only shown when the browser says the app can be installed.
+// "Add to home screen" tip under the header, for first-time visitors (most arrive from a WhatsApp link).
+// Hidden once the app is installed, or after the rider taps "Not now". Android Chrome gets a real Install
+// button; iPhone gets the Share steps; other browsers get the menu steps.
+const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const ua = navigator.userAgent;
+const iphone = /iPhone|iPad|iPod/.test(ua);
+const inApp = /FBAN|FBAV|Instagram|Line\//.test(ua); // Facebook/Instagram's own browsers cannot install
+const TIP_KEY = "matatu-install-tip";
+let tipDismissed = false;
+try { tipDismissed = localStorage.getItem(TIP_KEY) === "no"; } catch (e) { /* storage blocked: just show it */ }
+
 let installEvent = null;
-const installButton = el("button", "install-btn", "Install app");
+const tip = el("aside", "install-tip");
+tip.hidden = true;
+const tipText = el("p", "");
+const installButton = el("button", "install-btn", "Add to home screen");
 installButton.type = "button";
 installButton.hidden = true;
-document.querySelector("footer").append(installButton);
+const notNow = el("button", "tip-close", "Not now");
+notNow.type = "button";
+tip.append(tipText, installButton, notNow);
+document.querySelector("header").after(tip);
+
+function showTip() {
+  if (standalone || tipDismissed) return;
+  if (installEvent) {
+    tipText.textContent = "Keep it on your phone: one tap to open, and it works offline after this first visit.";
+    installButton.hidden = false;
+  } else if (iphone) {
+    tipText.textContent = "Keep it on your phone: in Safari, tap Share, then \u201cAdd to Home Screen\u201d. It works offline after this first visit.";
+  } else if (inApp) {
+    tipText.textContent = "To keep it on your phone, open this page in Chrome first (tap \u22ee, then \u201cOpen in browser\u201d).";
+  } else {
+    tipText.textContent = "Keep it on your phone: in Chrome, tap \u22ee, then \u201cAdd to Home screen\u201d. It works offline after this first visit.";
+  }
+  tip.hidden = false;
+}
+function hideTip(remember) {
+  tip.hidden = true;
+  if (remember) try { localStorage.setItem(TIP_KEY, "no"); } catch (e) { /* fine: it shows again next visit */ }
+}
+
 window.addEventListener("beforeinstallprompt", (e) => {
   e.preventDefault();
   installEvent = e;
-  installButton.hidden = false;
+  showTip(); // upgrade the tip to the one-tap button
 });
 installButton.addEventListener("click", async () => {
   if (!installEvent) return;
   installEvent.prompt();
-  await installEvent.userChoice;
+  const choice = await installEvent.userChoice;
   installEvent = null;
   installButton.hidden = true;
+  if (choice && choice.outcome === "accepted") hideTip(false);
 });
-window.addEventListener("appinstalled", () => {
-  installButton.hidden = true;
-});
+notNow.addEventListener("click", () => hideTip(true));
+window.addEventListener("appinstalled", () => hideTip(false));
+setTimeout(showTip, 1500); // give Chrome a moment to offer its Install button first
 
 let listening = false;
 
