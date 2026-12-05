@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Chunga Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script>
+    // Mistyped app links (e.g. /Matatu, /matatu/xyz) go straight to the Matatu app.
+    if (/^\/matatu/i.test(location.pathname)) location.replace("/matatu/");
+  </script>
+</head>
+<body>
+  <main style="max-width:36rem;margin:4rem auto;padding:0 1rem;text-align:center">
+    <h1>Page not found</h1>
+    <p>That link doesn't match a page here.</p>
+    <p><a class="btn" href="/matatu/">Open Matatu Stage Finder</a></p>
+    <p><a href="/">Go to the Chunga Lab home page</a></p>
+  </main>
+</body>
+</html>

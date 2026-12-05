@@ -630,7 +630,7 @@ function renderReport(params) {
     send.disabled = false; // choices stay as they are
     status.textContent = result.offline
       ? "You seem to be offline. Your choices are kept. Please try again when you have a connection."
-      : "Sorry, that did not go through. Your choices are kept. Please tap Send report again.";
+      : "Sorry, that did not go through. Your choices are kept. Please tap Send report again. If it keeps failing, use the contact form at chungalab.github.io/contact.html";
   });
 
   screen.replaceChildren(
