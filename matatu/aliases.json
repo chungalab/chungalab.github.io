@@ -16,5 +16,6 @@
   "pipu": ["pipeline"],
   "kariobangi mwisho": ["kariobangi mwisho"],
   "kariobangi north": ["kariobangi mwisho"],
-  "tmall": ["t-mall"]
+  "tmall": ["t-mall"],
+  "ngong": ["ngong bus terminus", "ngong"]
 }
