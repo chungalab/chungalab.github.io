@@ -1067,7 +1067,7 @@ function renderExercises() {
     card.className = 'card';
 
     const weeksSince = ex.lastRotated ? Math.floor((Date.now() - new Date(ex.lastRotated)) / (7 * 24 * 3600 * 1000)) : 0;
-    const canSwap = !ex.anchor && ex.allVariants && ex.allVariants.length > 1;
+    const canSwap = (!ex.anchor || ex.anchorSwap) && ex.allVariants && ex.allVariants.length > 1;
     const dueForRotation = canSwap && weeksSince >= ROTATION_WEEKS;
     const readyToProgress = getProgressionStatus(ex);
     const prevSets = getLastSetsFor(data.active, ex.name);
@@ -1080,7 +1080,7 @@ function renderExercises() {
       <div style="flex:1; min-width:0;">
         <div class="ex-name" contenteditable="true" data-idx="${exIdx}">${escapeHtml(ex.name)}</div>
         <div class="ex-target" contenteditable="true" data-target-idx="${exIdx}">${escapeHtml(ex.target || '')}</div>
-        ${ex.anchor ? `<div style="font-size:0.72rem; color:var(--muted); margin-top:3px;">⚓ anchor lift — kept fixed to track progress</div>` : ''}
+        ${ex.anchor ? `<div style="font-size:0.72rem; color:var(--muted); margin-top:3px;">${ex.anchorSwap ? '⚓ anchor lift — 🔄 swaps barbell ↔ dumbbells, each keeps its own history' : '⚓ anchor lift — kept fixed to track progress'}</div>` : ''}
         ${ex.alternateWeekly ? `<div style="font-size:0.72rem; color:var(--accent); margin-top:3px;">🔁 Alternates weekly · this week: <strong>${escapeHtml(altLabel(ex, 0))}</strong>, next week: ${escapeHtml(altLabel(ex, 1))}</div>` : ''}
         ${dueForRotation ? `<div style="font-size:0.72rem; color:var(--accent); margin-top:3px;">🔁 ${weeksSince}wk on this — consider rotating</div>` : ''}
         ${readyToProgress ? `<div style="font-size:0.72rem; color:var(--good); margin-top:3px; font-weight:600;">🔼 Ready to progress — try +2.5kg next session</div>` : ''}
@@ -3343,6 +3343,33 @@ function addConditioningSwaps() {
   save(FLAG, true);
 }
 addConditioningSwaps();
+
+/* ---------- 9 Dec 2026, user-requested: Dumbbell Bench Press as a swap ---------- */
+// The Day 2 bench stays the anchor lift, but 🔄 now flips it between Barbell
+// Bench Press and Dumbbell Bench Press. Each name keeps its own history and
+// "last time" numbers, so dumbbell weights (logged per dumbbell) never mix
+// into the barbell numbers. Nothing else on Push changes. Runs once.
+function addDumbbellBenchSwap() {
+  const FLAG = 'workout_tracker_db_bench_swap_v1';
+  if (load(FLAG)) return;
+  const DB = 'Dumbbell Bench Press';
+  const pushDay = data.order.find(d => /push/i.test(d));
+  if (!pushDay) return;
+  const ex = (data.days[pushDay] || []).find(e => /barbell bench press/i.test(e.name) || (e.allVariants || []).some(v => /barbell bench press/i.test(v)));
+  if (!ex) return;
+  const variants = ex.allVariants && ex.allVariants.length ? ex.allVariants.slice() : [ex.name];
+  if (!variants.includes(DB)) variants.push(DB);
+  ex.allVariants = variants;
+  ex.variantIndex = Math.max(0, variants.indexOf(ex.name));
+  ex.anchorSwap = true;
+  ex.variantModes = Object.assign({}, ex.variantModes || {});
+  variants.forEach(v => { if (!ex.variantModes[v]) ex.variantModes[v] = 'weight'; });
+  const prev = data.tidyNote && !data.tidyNote.dismissed ? data.tidyNote.notes : [];
+  data.tidyNote = { date: todayStr(), notes: prev.concat([`Dumbbell Bench Press added as a 🔄 swap on "${ex.name}" (${pushDay}). Log the weight of one dumbbell.`]) };
+  persist();
+  save(FLAG, true);
+}
+addDumbbellBenchSwap();
 // Remember which stretches were ticked today, by name.
 function logStretchNames(day) {
   const st = getStretchesForDay(day), c = getChecksForDay(day), names = [];
