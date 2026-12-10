@@ -917,14 +917,14 @@
  },
  {
   "short_name": "106",
-  "long_name": "Koja-UN-Ruaka-Banana",
+  "long_name": "Khoja-UN-Ruaka-Banana",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Banana Terminus",
      "Kobil banana",
@@ -975,14 +975,14 @@
      "Ngara",
      "Stima Plaza",
      "Globe",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Banana",
     "stops": [
-     "Koja",
+     "Khoja",
      "Fig Tree",
      "Jamhuri High School",
      "Stima Plaza",
@@ -2116,14 +2116,14 @@
  },
  {
   "short_name": "115",
-  "long_name": "Koja-Westlands-Kangemi-Limuru",
+  "long_name": "Khoja-Westlands-Kangemi-Limuru",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Limuru Town Terminal",
      "Kwambira",
@@ -2180,14 +2180,14 @@
      "Chiromo/Mirage",
      "Museum",
      "Main Campus/University Way",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Limuru",
     "stops": [
-     "Koja",
+     "Khoja",
      "Chiromo",
      "Consolata",
      "Delta/CFC",
@@ -2249,14 +2249,14 @@
  },
  {
   "short_name": "116",
-  "long_name": "Koja-Ngara-Banana-Limuru",
+  "long_name": "Khoja-Ngara-Banana-Limuru",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Limuru Terminus",
      "Limuru Post Office",
@@ -2300,14 +2300,14 @@
      "3rd Parklands Avenue/Aga Kan Hospital Junction",
      "Aga Khan Academy",
      "Ngara",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Limuru",
     "stops": [
-     "Koja",
+     "Khoja",
      "Jamhuri High School",
      "Stima Plaza",
      "Stima Plaza Stage",
@@ -2365,14 +2365,14 @@
  },
  {
   "short_name": "118",
-  "long_name": "Koja-Westlands-Kabete-Wangige",
+  "long_name": "Khoja-Westlands-Kabete-Wangige",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Wangige Stage",
      "Total Wangige",
@@ -2428,14 +2428,14 @@
      "Museum",
      "Shirika House",
      "Globe",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Wangige",
     "stops": [
-     "Koja",
+     "Khoja",
      "Ngara/Victory Church",
      "Red Ruby",
      "Parklands Sports Club",
@@ -2493,14 +2493,14 @@
  },
  {
   "short_name": "119",
-  "long_name": "Koja-Westgate-Wangige",
+  "long_name": "Khoja-Westgate-Wangige",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Wangige Terminus",
      "Stage Soko",
@@ -2551,14 +2551,14 @@
      "Museum",
      "Shirika House",
      "Globe",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Wangige",
     "stops": [
-     "Koja",
+     "Khoja",
      "Fig Tree",
      "Shirika",
      "Museum",
@@ -2609,12 +2609,12 @@
   "short_name": "119A",
   "long_name": "Town-Westlands-Peponi Road-Spring Valley-ISK-Gathiga",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Gathiga",
      "Kihingo",
@@ -2648,14 +2648,14 @@
      "Shirika House",
      "Chandarana",
      "Globe",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Gathiga",
     "stops": [
-     "Koja",
+     "Khoja",
      "Fig Tree",
      "Parklands Sports Club",
      "MP Shah",
@@ -2828,7 +2828,7 @@
      "KIE",
      "Ngara Stage",
      "Fig Tree",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -2837,7 +2837,7 @@
     "headsign": "Pangani Terminus",
     "stops": [
      "Odeon",
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "Guru Nanak",
@@ -3898,7 +3898,7 @@
      "Guru Nanak",
      "Desai",
      "Ngara Stage",
-     "Koja",
+     "Khoja",
      "Tusker/Ronald Ngala"
     ]
    },
@@ -5492,7 +5492,7 @@
      "Guru Nanak",
      "Ngara Stage",
      "Fig Tree",
-     "Koja",
+     "Khoja",
      "Town Terminal"
     ]
    },
@@ -5709,12 +5709,12 @@
   "short_name": "23W",
   "long_name": "Nation Building-Museum Hill-Graffins College-Westlands",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Westlands Terminal",
      "Mpaka road",
@@ -5726,14 +5726,14 @@
      "Museum",
      "Shirika House",
      "Globe",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Westlands",
     "stops": [
-     "Koja",
+     "Khoja",
      "Fig Tree",
      "Shirika House",
      "Museum",
@@ -6049,7 +6049,7 @@
      "Guru Nanak",
      "Ngara Stage",
      "Fig Tree",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -6058,7 +6058,7 @@
     "headsign": "Baba Dogo",
     "stops": [
      "Odeon",
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "KIE",
@@ -6121,7 +6121,7 @@
      "Guru Nanak",
      "KIE/Pioneer",
      "Ngara Stage",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -8633,7 +8633,7 @@
      "Pangani/Muthaiga Footbridge",
      "Guru Nanak",
      "Ngara Stage",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -8642,7 +8642,7 @@
     "headsign": "KU",
     "stops": [
      "Odeon",
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "Pangani/Muthaiga Footbridge",
@@ -8729,7 +8729,7 @@
      "Guru Nanak",
      "Desai",
      "Ngara Stage",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -8738,7 +8738,7 @@
     "headsign": "KU",
     "stops": [
      "Odeon",
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "Guru Nanak",
@@ -8844,7 +8844,7 @@
      "Guru Nanak",
      "Desai",
      "Ngara Stage",
-     "Koja",
+     "Khoja",
      "Odeon"
     ]
    },
@@ -8853,7 +8853,7 @@
     "headsign": "KU",
     "stops": [
      "Odeon",
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "Pangani/Muthaiga Footbridge",
@@ -8937,7 +8937,7 @@
      "Guru Nanak",
      "Ngara Stage",
      "Fig Tree",
-     "Koja",
+     "Khoja",
      "Tusker/Ronald Ngala"
     ]
    },
@@ -8997,7 +8997,7 @@
      "Pangani Girls' School/Chai Road",
      "Guru Nanak",
      "Fig Tree",
-     "Koja",
+     "Khoja",
      "Tusker/Ronald Ngala"
     ]
    },
@@ -9905,14 +9905,14 @@
  },
  {
   "short_name": "6",
-  "long_name": "Koja-Pangani Flyover-Guru Nanak-Pangani Girls High School-Mlango-Eastleigh",
+  "long_name": "Khoja-Pangani Flyover-Guru Nanak-Pangani Girls High School-Mlango-Eastleigh",
   "starts_from": [
-   "Koja"
+   "Khoja"
   ],
   "directions": [
    {
     "direction_id": 0,
-    "headsign": "Koja",
+    "headsign": "Khoja",
     "stops": [
      "Eastleigh Terminal",
      "Muyuyu Avenue",
@@ -9928,14 +9928,14 @@
      "Equity Ngara",
      "Posta",
      "Fig Tree",
-     "Koja"
+     "Khoja"
     ]
    },
    {
     "direction_id": 1,
     "headsign": "Eastleigh",
     "stops": [
-     "Koja",
+     "Khoja",
      "Ngara",
      "KIE/Pioneer/Desai",
      "Mwalimu",
