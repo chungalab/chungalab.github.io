@@ -602,6 +602,7 @@ function renderReport(params) {
   const form = el("form", "report-form");
   form.append(
     el("h3", "", "What’s wrong?"),
+    el("p", "muted", "This form is for reporting a wrong stage or route. It can’t book a matatu or arrange a pickup."),
     reasonBox,
     here,
     detailsLabel,
